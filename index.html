@@ -162,7 +162,42 @@
       gap: 14px;
       margin-top: 12px;
     }
+    .rail-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 760px) { .rail-grid-3 { grid-template-columns: 1fr; } }
     @media (max-width: 600px) { .rail-grid { grid-template-columns: 1fr; } }
+
+    /* STATUS TAGS */
+    .status-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .status-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-green { background: var(--green); box-shadow: 0 0 5px var(--green); }
+    .dot-red { background: var(--red); }
+    .dot-yellow { background: var(--yellow); }
+    .dot-gray { background: #555; }
 
     .rail-card {
       background: #111;
@@ -338,7 +373,7 @@
     <h1>SoulSensei 1-on-1 Live<br>Booking System</h1>
     <p class="subtitle">End-to-end flow for always-on live sessions — discovery, booking, in-session extension, and payment reporting.</p>
     <div class="meta">
-      <div class="meta-item"><strong>Version</strong> 2.0</div>
+      <div class="meta-item"><strong>Version</strong> 2.1</div>
       <div class="meta-item"><strong>Updated</strong> April 2026</div>
       <div class="meta-item"><strong>Status</strong> <span class="pill pill-yellow">Draft</span></div>
     </div>
@@ -370,30 +405,64 @@
         <div class="step-num">1</div>
         <div>
           <div class="step-title">Discovery</div>
-          <div class="step-subtitle">Two homepage rails + a dedicated listing page</div>
+          <div class="step-subtitle">2 homepage rails + 1-on-1 listing page surface + dedicated Always On listing</div>
         </div>
       </div>
       <div class="step-body">
-        <p>Users discover always-on live sessions through two distinct entry points on the homepage and a separate listing page. Each entry point serves a different intent.</p>
+        <p>Users discover always-on live sessions through three distinct entry points. Each serves a different user intent — from passive browsing to high-intent instant booking.</p>
 
-        <div class="rail-grid">
+        <div class="rail-grid-3">
           <div class="rail-card">
-            <div class="rail-card-tag" style="color:#22C55E;">Rail 1 — 2×1 Widget</div>
-            <h4>Live Now Widget</h4>
-            <p>A prominent 2×1 hero widget on the homepage highlights currently live leaders. Tapping "Join Live Now" takes the user to the leader's <strong>PDP (Product Detail Page)</strong> where full session details are shown before booking.</p>
+            <div class="rail-card-tag" style="color:#22C55E;">Homepage — Rail 1</div>
+            <h4>2×1 Live Now Widget</h4>
+            <p>A prominent 2×1 hero widget on the homepage highlights currently live leaders. Tapping <strong>"Join Live Now"</strong> takes the user to the leader's PDP where full session details are shown before booking.</p>
             <span class="cta cta-green">Join Live Now → PDP</span>
           </div>
           <div class="rail-card">
-            <div class="rail-card-tag" style="color:#3b82f6;">Rail 2 — Astrotalk-Style Rail</div>
+            <div class="rail-card-tag" style="color:#3b82f6;">Homepage — Rail 2</div>
             <h4>Quick Book Rail</h4>
-            <p>A horizontal scrollable rail of live leader cards (similar to Astrotalk). Tapping a card <strong>skips PDP entirely</strong> and directly opens the slot/time selection bottom sheet. User selects duration and pays in-place.</p>
+            <p>A horizontal scrollable rail of live leader cards (Astrotalk-style). Tapping a card <strong>skips PDP entirely</strong> and directly opens the slot/time selection bottom sheet. User picks duration and pays in-place.</p>
             <span class="cta cta-blue">Tap Card → Slot Select → Pay</span>
+          </div>
+          <div class="rail-card">
+            <div class="rail-card-tag" style="color:#a855f7;">1-on-1 Listing Page</div>
+            <h4>Live Now Strip</h4>
+            <p>At the top of the <strong>existing 1-on-1 listing page</strong>, a pinned strip shows leaders who are live now — sorted by availability status. Each card carries a real-time status tag. Tapping a card opens the leader's <strong>PDP</strong>.</p>
+            <span class="cta" style="background:var(--purple-dim);color:var(--purple);border:1px solid var(--purple);">Live Strip → PDP</span>
           </div>
         </div>
 
-        <div class="callout callout-blue" style="margin-top:16px;">
-          <strong>Listing Page — Always On Live Sessions</strong>
-          A separate dedicated page (not the existing 1:1 Guidance listing) shows all leaders who are currently live and available for instant sessions. Users can browse, filter, and tap any leader card to go to their PDP and book.
+        <div style="margin-top:20px;">
+          <p style="font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Leader Status Tags — 1-on-1 Listing Page</p>
+          <p style="font-size:14px;color:#ccc;margin-bottom:10px;">Each leader card in the Live Now strip displays a real-time status tag so the user immediately knows who they can connect with right now.</p>
+          <div class="status-tags">
+            <div class="status-tag">
+              <div class="status-dot dot-green"></div>
+              <span><strong style="color:#e8e8e8;">Available Now</strong> — leader is online and ready to take a session instantly</span>
+            </div>
+            <div class="status-tag">
+              <div class="status-dot dot-red"></div>
+              <span><strong style="color:#e8e8e8;">In Session</strong> — leader is currently with another user</span>
+            </div>
+            <div class="status-tag">
+              <div class="status-dot dot-yellow"></div>
+              <span><strong style="color:#e8e8e8;">Available in XX:XX</strong> — live countdown to when their current session ends</span>
+            </div>
+            <div class="status-tag">
+              <div class="status-dot dot-gray"></div>
+              <span><strong style="color:#e8e8e8;">Offline</strong> — not available today; not shown in the live strip</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-purple" style="margin-top:16px;">
+          <strong>Why PDP for the listing page entry point?</strong>
+          Users on the 1-on-1 listing page are in browsing/comparison mode — they're evaluating multiple leaders side by side. Sending them to PDP lets them read reviews, specialities, and pricing before committing. The Quick Book Rail on homepage serves users who are already decided and want speed.
+        </div>
+
+        <div class="callout callout-blue" style="margin-top:12px;">
+          <strong>Always On Live — Dedicated Listing Page</strong>
+          A separate page (distinct from the existing 1-on-1 listing) shows <em>only</em> leaders who are currently live and available for instant sessions. Accessible from both homepage rails and deep links. Cards here also carry status tags.
         </div>
       </div>
     </div>
