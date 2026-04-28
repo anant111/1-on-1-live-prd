@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoulSensei 1-on-1 Live — Product Blueprint</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e8e8e8;
+      --muted: #888;
+      --green: #22C55E;
+      --green-dim: #16a34a22;
+      --yellow: #eab308;
+      --yellow-dim: #eab30820;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --blue-dim: #3b82f620;
+      --purple: #a855f7;
+      --purple-dim: #a855f720;
+      --accent: #22C55E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      padding: 40px 20px 80px;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    /* HEADER */
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 48px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--green-dim);
+      color: var(--green);
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      padding: 3px 10px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 600px;
+    }
+    .meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .meta-item {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .meta-item strong { color: var(--text); }
+
+    /* FLOW OVERVIEW */
+    .flow-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .flow-step .icon { font-size: 15px; }
+    .flow-arrow { color: var(--muted); }
+
+    /* SECTION */
+    .section {
+      margin-bottom: 56px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* STEPS */
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--green-dim);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-title { font-size: 16px; font-weight: 700; }
+    .step-subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .step-body { font-size: 14px; color: #ccc; padding-left: 46px; }
+    .step-body p { margin-bottom: 10px; }
+    .step-body p:last-child { margin-bottom: 0; }
+
+    /* RAIL CARDS */
+    .rail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 600px) { .rail-grid { grid-template-columns: 1fr; } }
+
+    .rail-card {
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .rail-card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .rail-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .rail-card p { font-size: 13px; color: #aaa; line-height: 1.6; }
+    .rail-card .cta {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 5px;
+    }
+    .cta-green { background: var(--green-dim); color: var(--green); border: 1px solid var(--green); }
+    .cta-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue); }
+
+    /* CARDS ROW */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .card-icon { font-size: 22px; margin-bottom: 10px; }
+    .card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #aaa; line-height: 1.55; }
+
+    /* CALLOUT */
+    .callout {
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .callout-green { background: var(--green-dim); border-left: 3px solid var(--green); }
+    .callout-yellow { background: var(--yellow-dim); border-left: 3px solid var(--yellow); }
+    .callout-blue { background: var(--blue-dim); border-left: 3px solid var(--blue); }
+    .callout-purple { background: var(--purple-dim); border-left: 3px solid var(--purple); }
+    .callout strong { display: block; margin-bottom: 4px; }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    th {
+      text-align: left;
+      padding: 10px 14px;
+      background: #111;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      color: #ccc;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #141414; }
+
+    /* STATUS PILL */
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .pill-green { background: var(--green-dim); color: var(--green); }
+    .pill-yellow { background: var(--yellow-dim); color: var(--yellow); }
+    .pill-red { background: #ef444420; color: var(--red); }
+    .pill-blue { background: var(--blue-dim); color: var(--blue); }
+
+    /* LIFECYCLE */
+    .lifecycle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .lc-item {
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 4px 12px;
+      color: #ccc;
+    }
+    .lc-arrow { color: var(--muted); font-size: 12px; }
+
+    /* UX TRIGGERS */
+    .trigger-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .trigger {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .trigger-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .trigger h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .trigger p { font-size: 13px; color: #aaa; }
+
+    /* PAYMENT FIELDS */
+    .field-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .field-tag {
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      color: var(--blue);
+    }
+
+    ul { padding-left: 18px; }
+    ul li { margin-bottom: 6px; font-size: 14px; color: #ccc; }
+    ul li strong { color: var(--text); }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 40px 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge">Product Blueprint</div>
+    <h1>SoulSensei 1-on-1 Live<br>Booking System</h1>
+    <p class="subtitle">End-to-end flow for always-on live sessions — discovery, booking, in-session extension, and payment reporting.</p>
+    <div class="meta">
+      <div class="meta-item"><strong>Version</strong> 2.0</div>
+      <div class="meta-item"><strong>Updated</strong> April 2026</div>
+      <div class="meta-item"><strong>Status</strong> <span class="pill pill-yellow">Draft</span></div>
+    </div>
+  </div>
+
+  <!-- FLOW OVERVIEW -->
+  <div class="flow-bar">
+    <div class="flow-step"><span class="icon">🔍</span> Discover</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><span class="icon">🕐</span> Select Slot</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><span class="icon">💳</span> Pay & Confirm</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><span class="icon">✅</span> Confirmed</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><span class="icon">📹</span> Join Session</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><span class="icon">⏱</span> Extend (if free)</div>
+  </div>
+
+  <!-- 01 CORE FLOW -->
+  <div class="section">
+    <div class="section-label">01</div>
+    <div class="section-title">CORE FLOW — User Journey</div>
+
+    <!-- STEP 1 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Discovery</div>
+          <div class="step-subtitle">Two homepage rails + a dedicated listing page</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Users discover always-on live sessions through two distinct entry points on the homepage and a separate listing page. Each entry point serves a different intent.</p>
+
+        <div class="rail-grid">
+          <div class="rail-card">
+            <div class="rail-card-tag" style="color:#22C55E;">Rail 1 — 2×1 Widget</div>
+            <h4>Live Now Widget</h4>
+            <p>A prominent 2×1 hero widget on the homepage highlights currently live leaders. Tapping "Join Live Now" takes the user to the leader's <strong>PDP (Product Detail Page)</strong> where full session details are shown before booking.</p>
+            <span class="cta cta-green">Join Live Now → PDP</span>
+          </div>
+          <div class="rail-card">
+            <div class="rail-card-tag" style="color:#3b82f6;">Rail 2 — Astrotalk-Style Rail</div>
+            <h4>Quick Book Rail</h4>
+            <p>A horizontal scrollable rail of live leader cards (similar to Astrotalk). Tapping a card <strong>skips PDP entirely</strong> and directly opens the slot/time selection bottom sheet. User selects duration and pays in-place.</p>
+            <span class="cta cta-blue">Tap Card → Slot Select → Pay</span>
+          </div>
+        </div>
+
+        <div class="callout callout-blue" style="margin-top:16px;">
+          <strong>Listing Page — Always On Live Sessions</strong>
+          A separate dedicated page (not the existing 1:1 Guidance listing) shows all leaders who are currently live and available for instant sessions. Users can browse, filter, and tap any leader card to go to their PDP and book.
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Slot Selection</div>
+          <div class="step-subtitle">Bottom sheet — triggered from PDP or Quick Book Rail</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>A bottom sheet displays available session durations (e.g. 10 min / 15 min / 30 min) with pricing for each. The user selects their preferred duration and proceeds to payment.</p>
+        <p>This bottom sheet is the same regardless of entry point — from the PDP "Book Now" button or directly from the Astrotalk-style rail tap.</p>
+        <div class="callout callout-green">
+          <strong>No slot locking.</strong> Slots are not locked during selection or payment. First confirmed payment wins. If a slot is taken by the time payment completes, the user is notified and prompted to choose another slot or get a refund.
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Confirm Booking</div>
+          <div class="step-subtitle">Review and pay</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>User reviews the session summary — leader name, duration, price — and confirms in one tap, triggering the payment checkout.</p>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Confirmation</div>
+          <div class="step-subtitle">Booking locked in; leader notified</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Payment confirmed. The leader receives a push notification and WhatsApp message. The user sees a <strong>"Join Session"</strong> button that activates at session start time.</p>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">Reminder</div>
+          <div class="step-subtitle">For non-instant sessions</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>For sessions not starting immediately, the user gets a push and WhatsApp reminder 5 minutes before. The "Join Session" button pulses green when the leader is ready.</p>
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">6</div>
+        <div>
+          <div class="step-title">Live Session + Extension</div>
+          <div class="step-subtitle">In-session timer and optional extend</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>User joins the video/audio call. A session timer is visible throughout. Post-session, the user sees rating prompts and rebook CTAs.</p>
+        <div class="callout callout-purple">
+          <strong>In-Session Extension</strong>
+          If the leader's <strong>next slot is free</strong>, an "Extend Session" button appears inside the session UI (recommended: show 2 minutes before session end). Tapping it triggers a new payment for an additional slot duration (same increments as original: 10/15/30 min). If the next slot is not free, no extension option is shown — session ends at the scheduled time.
+        </div>
+        <ul style="margin-top:10px;">
+          <li><strong>Extension = new payment</strong> charged at the moment of extension.</li>
+          <li>Extension duration matches available slot increments (e.g. 10 min, 15 min).</li>
+          <li>Only one extension check — against the immediately next slot. No chained extensions beyond that without re-checking availability.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /section 01 -->
+
+  <!-- 02 BACKEND LOGIC -->
+  <div class="section">
+    <div class="section-label">02</div>
+    <div class="section-title">BACKEND LOGIC — Availability</div>
+
+    <div class="cards-row">
+      <div class="card">
+        <div class="card-icon">🟢</div>
+        <h4>Available Now Rules</h4>
+        <p>A leader appears as "Available Now" when: they are online, have no active session, and their next open slot begins within 5–10 minutes.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗓</div>
+        <h4>Slot Generation</h4>
+        <p>Leaders define daily availability windows. The system auto-generates fixed-duration slots (10/15/30 min) with 5-minute buffers between sessions.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h4>Instant Sessions</h4>
+        <p>When a leader toggles "Go Live", they become immediately discoverable. Users can book and join without a scheduled slot.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Slot Status Lifecycle</p>
+      <div class="lifecycle">
+        <div class="lc-item">available</div>
+        <span class="lc-arrow">→</span>
+        <div class="lc-item">booked</div>
+        <span class="lc-arrow">→</span>
+        <div class="lc-item">completed</div>
+        <span class="lc-arrow">/</span>
+        <div class="lc-item">missed</div>
+        <span class="lc-arrow">/</span>
+        <div class="lc-item">cancelled</div>
+      </div>
+    </div>
+
+  </div><!-- /section 02 -->
+
+  <!-- 03 LEADER SIDE -->
+  <div class="section">
+    <div class="section-label">03</div>
+    <div class="section-title">LEADER SIDE — Dashboard Controls</div>
+
+    <div class="cards-row">
+      <div class="card">
+        <div class="card-icon">🔴🟢</div>
+        <h4>Go Live Toggle</h4>
+        <p>One-tap availability status toggle: <strong>Available / Busy / Break</strong>. Status syncs instantly to all user-facing cards and rails on the homepage.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📅</div>
+        <h4>Availability Manager</h4>
+        <p>Leaders submit weekly time windows. Each window specifies date, start/end time, session type, and duration. Status tracked per window.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h4>Upcoming Bookings</h4>
+        <p>Real-time feed of today's confirmed sessions with user details, session start times, and a "Start Session" button for each.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-yellow" style="margin-top:16px;">
+      <strong>Payout Process</strong>
+      Leader payouts follow the existing 1-on-1 payout process. No changes to payout structure, timing, or disbursement logic for 1-on-1 Live sessions.
+    </div>
+
+  </div><!-- /section 03 -->
+
+  <!-- 04 SAFEGUARDS -->
+  <div class="section">
+    <div class="section-label">04</div>
+    <div class="section-title">SAFEGUARDS — Edge Cases & Fail-Safes</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>System Behavior</th>
+          <th>User Sees</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>User pays, leader unavailable</td>
+          <td>Auto-suggest next slot or alternate leader; full refund if declined</td>
+          <td>Reassignment message with refund option</td>
+        </tr>
+        <tr>
+          <td>User doesn't join</td>
+          <td>Mark "missed"; no refund per policy</td>
+          <td>Missed session message; support contact offered</td>
+        </tr>
+        <tr>
+          <td>Leader cancels</td>
+          <td>Full refund + 10% off coupon for next booking</td>
+          <td>Cancellation notice with refund confirmation</td>
+        </tr>
+        <tr>
+          <td>Payment fails at checkout</td>
+          <td>No booking created; slot remains available</td>
+          <td>Payment failure notice with retry prompt</td>
+        </tr>
+        <tr>
+          <td>Two users book same slot simultaneously</td>
+          <td>First confirmed payment wins (atomic DB operation); second user's payment fails</td>
+          <td>"Slot no longer available" with alternative options</td>
+        </tr>
+        <tr>
+          <td>Session runs overtime</td>
+          <td>2-minute warning sent; session hard-cuts at buffer end</td>
+          <td>Remaining time counter with end warning</td>
+        </tr>
+        <tr>
+          <td>Extension attempted but next slot taken</td>
+          <td>No extend option shown in UI; session ends normally</td>
+          <td>Session end screen with rebook CTA</td>
+        </tr>
+        <tr>
+          <td>Extension payment fails</td>
+          <td>Extension not applied; original session ends at scheduled time</td>
+          <td>Payment failure notice inside session</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div><!-- /section 04 -->
+
+  <!-- 05 PAYMENTS & REPORTING -->
+  <div class="section">
+    <div class="section-label">05</div>
+    <div class="section-title">PAYMENTS & REPORTING</div>
+
+    <div class="callout callout-green">
+      <strong>Every confirmed payment — including extensions — triggers two actions automatically:</strong>
+      <ol style="padding-left:16px;margin-top:6px;">
+        <li style="margin-bottom:4px;">Entry logged to the <strong>existing 1-on-1 Google Sheet</strong> (new row in current sheet + new row in new "1-on-1 Live" tab)</li>
+        <li>Notification sent to the <strong>existing Slack channel</strong> used for 1-on-1 payments</li>
+      </ol>
+    </div>
+
+    <div style="margin-top:24px;">
+      <p style="font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">Existing 1-on-1 Sheet</p>
+      <p style="font-size:14px;color:#ccc;margin-bottom:8px;">Payment entries are appended to the existing sheet following current column conventions. The following fields are added per entry:</p>
+      <div class="field-list">
+        <div class="field-tag">user_name</div>
+        <div class="field-tag">leader_name</div>
+        <div class="field-tag">amount</div>
+        <div class="field-tag">session_duration</div>
+        <div class="field-tag">date_time</div>
+        <div class="field-tag">payment_id</div>
+        <div class="field-tag">session_type = "1on1_live"</div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <p style="font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">New Tab — "1-on-1 Live Payments"</p>
+      <p style="font-size:14px;color:#ccc;margin-bottom:12px;">A new tab is created within the <strong>same Google Spreadsheet</strong>. This tab captures only 1-on-1 Live session payments (including extensions) for easy filtering and reporting.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Type</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>User Name</td><td>Text</td><td>Display name of the user</td></tr>
+          <tr><td>Leader Name</td><td>Text</td><td>Display name of the leader</td></tr>
+          <tr><td>Amount</td><td>Number (₹)</td><td>Total amount charged</td></tr>
+          <tr><td>Session Duration</td><td>Number (min)</td><td>Duration of the booked slot</td></tr>
+          <tr><td>Date & Time</td><td>Datetime</td><td>When the payment was made</td></tr>
+          <tr><td>Payment ID</td><td>Text</td><td>Gateway transaction ID</td></tr>
+          <tr><td>Entry Type</td><td>Text</td><td>"booking" or "extension"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-blue" style="margin-top:20px;">
+      <strong>Slack Notification Format (per payment)</strong>
+      <code style="display:block;margin-top:8px;font-size:12px;background:#0a0a0a;padding:12px;border-radius:6px;color:#a5f3fc;line-height:1.8;">
+        💳 *New 1-on-1 Live Payment*<br>
+        👤 User: {user_name}<br>
+        🧘 Leader: {leader_name}<br>
+        ⏱ Duration: {session_duration} min<br>
+        💰 Amount: ₹{amount}<br>
+        🕐 Time: {date_time}<br>
+        🆔 Payment ID: {payment_id}<br>
+        📌 Type: {booking / extension}
+      </code>
+    </div>
+
+  </div><!-- /section 05 -->
+
+  <!-- 06 HIGH CONVERSION -->
+  <div class="section">
+    <div class="section-label">06</div>
+    <div class="section-title">HIGH CONVERSION — UX Triggers</div>
+
+    <div class="trigger-grid">
+      <div class="trigger">
+        <div class="trigger-label">Urgency</div>
+        <h4>"Only 2 slots left today"</h4>
+        <p>Real-time slot count triggers FOMO and drives faster decision-making.</p>
+      </div>
+      <div class="trigger">
+        <div class="trigger-label">Social Proof</div>
+        <h4>Ratings + Session Count</h4>
+        <p>"4.8 ★ · 1,200 sessions" — visible on leader cards across both rails and the listing page.</p>
+      </div>
+      <div class="trigger">
+        <div class="trigger-label">Emotional Hook</div>
+        <h4>Speak to the feeling</h4>
+        <p>"Feeling confused? Talk to Swati Ji now 🔮" — address the user's emotion, not just the service.</p>
+      </div>
+      <div class="trigger">
+        <div class="trigger-label">Speed Promise</div>
+        <h4>"⚡ Talk in 2 minutes"</h4>
+        <p>Instant gratification framing drives higher conversion on the Quick Book rail especially.</p>
+      </div>
+      <div class="trigger">
+        <div class="trigger-label">First Session</div>
+        <h4>₹99 Intro Session</h4>
+        <p>Discounted first session or free initial minutes reduces new-user friction at the slot selection step.</p>
+      </div>
+      <div class="trigger">
+        <div class="trigger-label">Post-Session</div>
+        <h4>Rebook at Peak Satisfaction</h4>
+        <p>Immediately after session ends, show a discounted rebook CTA while the experience is fresh.</p>
+      </div>
+    </div>
+
+  </div><!-- /section 06 -->
+
+</div><!-- /container -->
+</body>
+</html>
